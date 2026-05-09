@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>法規內容 - 嵐雲法規資料庫</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .article-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: 3rem;
+            margin-bottom: 2rem;
+        }
+        .article-header {
+            text-align: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 2rem;
+            margin-bottom: 2rem;
+        }
+        .article-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        .article-meta {
+            color: var(--text-muted);
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            font-size: 0.95rem;
+        }
+        .article-content {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+        .chapter-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 2rem 0 1rem 0;
+            text-align: center;
+        }
+        .law-article {
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+        .law-article-num {
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+            min-width: 60px;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+        .back-btn:hover {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <!-- Navigation container (same as others) -->
+        <div class="nav-container">
+            <div class="logo-container">
+                <i class="fa-solid fa-scale-balanced logo-icon"></i>
+                <h1 class="logo-text">[Lanyun] 嵐雲法規資料庫</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">首頁</a></li>
+                <li><a href="laws.html" class="active">法規一覽</a></li>
+                <li class="dropdown">
+                    <a href="interpretation.html">司法解釋 <i class="fa-solid fa-caret-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="interpretation.html#113001">法釋字113001號</a></li>
+                        <li><a href="interpretation.html#113002">法釋字113002號</a></li>
+                    </ul>
+                </li>
+                <li><a href="court.html">嵐雲地方法院</a></li>
+            </ul>
+            <button class="theme-toggle icon-btn" title="切換主題" aria-label="切換主題">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <a href="laws.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> 返回法規一覽</a>
+        
+        <div class="article-container" id="articleContainer">
+            <!-- Content loaded via JS -->
+            <div style="text-align: center; padding: 2rem;">
+                <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary-color);"></i>
+                <p style="margin-top: 1rem; color: var(--text-muted);">載入中...</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Lanyun District. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="laws.js"></script>
+    <script>
+        // Simple logic to display a specific law based on ID
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const lawId = parseInt(urlParams.get('id'));
+            const container = document.getElementById('articleContainer');
+            
+            if (!lawId || isNaN(lawId)) {
+                container.innerHTML = '<div style="text-align: center; color: var(--text-muted);">無法找到該法規，請確認網址是否正確。</div>';
+                return;
+            }
+
+            // lawData is defined in laws.js
+            const law = lawData.find(l => l.id === lawId);
+            
+            if (law) {
+                document.title = \`\${law.title} - 嵐雲法規資料庫\`;
+                
+                // Mock text for demonstration
+                container.innerHTML = \`
+                    <div class="article-header">
+                        <div class="article-title">\${law.title}</div>
+                        <div class="article-meta">
+                            <span>發布日期：\${law.date}</span>
+                            <span>類別：\${law.categoryName}</span>
+                            <span>共 \${law.articles} 條</span>
+                        </div>
+                    </div>
+                    <div class="article-content">
+                        <div class="chapter-title">第一章 總則</div>
+                        <div class="law-article">
+                            <div class="law-article-num">第 1 條</div>
+                            <div>\${law.description}</div>
+                        </div>
+                        <div class="law-article">
+                            <div class="law-article-num">第 2 條</div>
+                            <div>本法所稱嵐雲市管轄範圍，依本市組織法及相關行政命令定之。</div>
+                        </div>
+                        <div class="law-article">
+                            <div class="law-article-num">第 3 條</div>
+                            <div>凡在嵐雲市領域內觸犯本法之罪者，適用本法。在嵐雲市領域外之嵐雲市籍船舶或航空器內犯罪者，以在嵐雲市領域內犯罪論。</div>
+                        </div>
+                        <div class="chapter-title">第二章 罰則</div>
+                        <div class="law-article">
+                            <div class="law-article-num">第 4 條</div>
+                            <div>違反本法規定者，依其情節輕重，處以罰金、拘役或有期徒刑。</div>
+                        </div>
+                        <div class="law-article">
+                            <div class="law-article-num">第 5 條</div>
+                            <div>前條罰金之額度，由嵐雲地方法院依具體情況裁定之，最高不得超過新台幣五十萬元。</div>
+                        </div>
+                    </div>
+                \`;
+            } else {
+                container.innerHTML = '<div style="text-align: center; color: var(--text-muted);">法規不存在。</div>';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>司法解釋 - 嵐雲法規資料庫</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .interpretation-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-md);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+        .interpretation-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .inter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+        .inter-title {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .inter-date {
+            color: var(--text-muted);
+            font-family: monospace;
+        }
+        .inter-content {
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+        .inter-tags {
+            margin-top: 1rem;
+            display: flex;
+            gap: 10px;
+        }
+        .tag {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 4px 10px;
+            border-radius: var(--border-radius-sm);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        [data-theme="light"] .tag {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="logo-container">
+                <i class="fa-solid fa-scale-balanced logo-icon"></i>
+                <h1 class="logo-text">[Lanyun] 嵐雲法規資料庫</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">首頁</a></li>
+                <li><a href="laws.html">法規一覽</a></li>
+                <li class="dropdown">
+                    <a href="interpretation.html" class="active">司法解釋 <i class="fa-solid fa-caret-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#113001">法釋字113001號</a></li>
+                        <li><a href="#113002">法釋字113002號</a></li>
+                    </ul>
+                </li>
+                <li><a href="court.html">嵐雲地方法院</a></li>
+            </ul>
+            <button class="theme-toggle icon-btn" title="切換主題" aria-label="切換主題">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="section-header" style="margin-bottom: 2rem;">
+            <h2><i class="fa-solid fa-gavel"></i> 司法解釋</h2>
+            <p style="color: var(--text-muted); margin-top: 10px;">嵐雲高等法院統一解釋法令及法理之裁判、決議與解釋文。</p>
+        </div>
+
+        <div id="113002" class="interpretation-card">
+            <div class="inter-header">
+                <div class="inter-title">法釋字113002號</div>
+                <div class="inter-date">發布日期：113-10-05</div>
+            </div>
+            <div class="inter-content">
+                <strong>【解釋爭點】</strong><br>
+                關於伺服器管理法第二條所稱「惡意破壞系統運作」之認定標準。<br><br>
+                <strong>【解釋文】</strong><br>
+                伺服器管理法第二條所稱「惡意破壞系統運作」，係指行為人主觀上有妨害系統正常運作之故意，客觀上利用程式漏洞、阻斷服務攻擊（DDoS）或未經授權存取等方式，致使伺服器服務中斷、效能顯著降低或資料毀損之行為。單純之連線異常或非故意之操作失誤，不屬之。
+            </div>
+            <div class="inter-tags">
+                <span class="tag">伺服器管理法</span>
+                <span class="tag">網路犯罪</span>
+            </div>
+        </div>
+
+        <div id="113001" class="interpretation-card">
+            <div class="inter-header">
+                <div class="inter-title">法釋字113001號</div>
+                <div class="inter-date">發布日期：113-08-12</div>
+            </div>
+            <div class="inter-content">
+                <strong>【解釋爭點】</strong><br>
+                軍事刑法第五條第三項關於「著裝規範」之適用範圍，是否及於非執行公務期間。<br><br>
+                <strong>【解釋文】</strong><br>
+                軍事刑法第五條第三項旨在維護軍隊紀律與形象。該條所定之著裝規範，不僅適用於執行公務期間，於營區內或穿著軍服參與公開活動時，均受該規範之拘束。惟於非執行公務且著便服於營外活動時，除有損害軍譽之重大情節外，不適用本條之處罰。
+            </div>
+            <div class="inter-tags">
+                <span class="tag">軍事刑法</span>
+                <span class="tag">著裝規範</span>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Lanyun District. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

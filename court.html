@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>嵐雲地方法院 - 嵐雲法規資料庫</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .court-banner {
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=2000&auto=format&fit=crop') no-repeat center center/cover;
+            border-radius: var(--border-radius-lg);
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+        [data-theme="light"] .court-banner {
+            background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.9)), url('https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=2000&auto=format&fit=crop') no-repeat center center/cover;
+        }
+        .court-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        .court-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .info-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-md);
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+        .info-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        .info-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .info-desc {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="logo-container">
+                <i class="fa-solid fa-scale-balanced logo-icon"></i>
+                <h1 class="logo-text">[Lanyun] 嵐雲法規資料庫</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">首頁</a></li>
+                <li><a href="laws.html">法規一覽</a></li>
+                <li class="dropdown">
+                    <a href="interpretation.html">司法解釋 <i class="fa-solid fa-caret-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="interpretation.html#113001">法釋字113001號</a></li>
+                        <li><a href="interpretation.html#113002">法釋字113002號</a></li>
+                    </ul>
+                </li>
+                <li><a href="court.html" class="active">嵐雲地方法院</a></li>
+            </ul>
+            <button class="theme-toggle icon-btn" title="切換主題" aria-label="切換主題">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="court-banner">
+            <div class="court-title">嵐雲地方法院</div>
+            <div class="court-subtitle">秉持公正、獨立、透明之原則，保障人民合法權益，維持社會秩序。</div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <i class="fa-solid fa-location-dot info-icon"></i>
+                <div class="info-title">法院地址</div>
+                <div class="info-desc">嵐雲市中心司法大道一號<br>（近嵐雲市政府）</div>
+            </div>
+            <div class="info-card">
+                <i class="fa-solid fa-clock info-icon"></i>
+                <div class="info-title">服務時間</div>
+                <div class="info-desc">週一至週五<br>上午 08:30 - 12:00<br>下午 13:30 - 17:30</div>
+            </div>
+            <div class="info-card">
+                <i class="fa-solid fa-phone info-icon"></i>
+                <div class="info-title">聯絡資訊</div>
+                <div class="info-desc">總機：(02) 2345-6789<br>訴訟輔導科：分機 101</div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Lanyun District. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
